@@ -1,9 +1,8 @@
 import Avatar from "./Avatar.jsx";
-import {useContext} from "react";
-import {ShmitterContext} from "../utils/context.js";
+import {useSelector} from "react-redux";
 
 const Stats = () => {
-    const {user, stats} = useContext(ShmitterContext);
+    const {user, stats} = useSelector((state) => state);
 
     return (
         <div className={'user-stats'}>
