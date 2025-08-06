@@ -1,8 +1,15 @@
 import Avatar from "./Avatar.jsx";
-import {useSelector} from "react-redux";
+import {useDispatch, useSelector} from "react-redux";
+import {
+    decreaseFollowers,
+    decreaseFollowing,
+    increaseFollowers,
+    increaseFollowing
+} from "../actions/userAction.js";
 
 const Stats = () => {
     const {user, stats} = useSelector((state) => state);
+    const dispatch = useDispatch();
 
     return (
         <div className={'user-stats'}>
@@ -11,8 +18,26 @@ const Stats = () => {
                 {user.name}
             </div>
             <div className={'stats'}>
-                <div>Followers: {stats.followers}</div>
-                <div>Following: {stats.following}</div>
+                <div
+                    onClick={() => {
+                        dispatch(increaseFollowers(stats.followers));
+                    }}
+
+                    onContextMenu={event => {
+                        event.preventDefault();
+                        dispatch(decreaseFollowers(stats.followers));
+                    }}
+                >Followers: {stats.followers}</div>
+                <div
+                    onClick={() => {
+                        dispatch(increaseFollowing(stats.following));
+                    }}
+
+                    onContextMenu={event => {
+                        event.preventDefault();
+                        dispatch(decreaseFollowing(stats.following));
+                    }}
+                >Following: {stats.following}</div>
             </div>
         </div>
     );
