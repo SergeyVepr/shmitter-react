@@ -36,3 +36,4 @@ export const decreaseFollowing = (following) => ({
     type: DECREASE_FOLLOWING,
     payload: following
 })
+

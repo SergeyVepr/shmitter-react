@@ -25,7 +25,7 @@ const Content = () => {
 
     return (
         <div className={'content'}>
-            <button  onClick={() => handleAddPost()}>new POst</button>
+            <button  onClick={() => handleAddPost()}>New Post</button>
             {posts.map((post,index) => (
                 <div className={'boxPost'}  key={index}>
                     <h4 className={'postName'}>{post.name}</h4>
