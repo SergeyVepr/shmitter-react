@@ -8,8 +8,13 @@ const Avatar = ({size}) => {
     return (
         <img
             onClick={() => {
-                const url = prompt('Enter new avatar url');
-                dispatch(CHANGE_AVATAR(url));
+                const input = prompt('Enter new avatar id (numbers only)');
+                const id = Number(input);
+                if (!isNaN(id) && input.trim() !== '') {
+                    dispatch(CHANGE_AVATAR({ num: id }));
+                } else {
+                    alert('Please enter a valid numeric ID');
+                }
             }}
 
             onContextMenu={e => {

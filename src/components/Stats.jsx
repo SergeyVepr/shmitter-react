@@ -1,6 +1,6 @@
 import Avatar from "./Avatar.jsx";
 import {useDispatch, useSelector} from "react-redux";
-import {DECREASE, INCREASE} from "../app/features/statsSlice.js";
+import {CHANGE_STATS} from "../app/features/statsSlice.js";
 
 
 const Stats = () => {
@@ -17,22 +17,22 @@ const Stats = () => {
             <div className={'stats'}>
                 <div
                     onClick={() => {
-                        dispatch(INCREASE("followers"));
+                        dispatch(CHANGE_STATS("followers", 1));
                     }}
 
                     onContextMenu={event => {
                         event.preventDefault();
-                        dispatch(DECREASE("followers"));
+                        dispatch(CHANGE_STATS("followers", -1));
                     }}
                 >Followers: {stats.followers}</div>
                 <div
                     onClick={() => {
-                        dispatch(INCREASE("following"));
+                        dispatch(CHANGE_STATS("following", 1));
                     }}
 
                     onContextMenu={event => {
                         event.preventDefault();
-                        dispatch(DECREASE("following"));
+                        dispatch(CHANGE_STATS("following", -1));
                     }}
                 >Following: {stats.following}</div>
             </div>
